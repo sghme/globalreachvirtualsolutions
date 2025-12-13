@@ -69,11 +69,15 @@ body {
     }
     
     .nav-links a {
-      color: #000000;
+      color: #ffffff;
       text-decoration: none;
       font-weight: 500;
       transition: color 0.3s ease;
       position: relative;
+    }
+    .nav-links a:hover,
+    .nav-links a:active {
+      color: #000000 !important;
     }
     
     .nav-links a::after {
@@ -83,14 +87,15 @@ body {
       left: 0;
       width: 0;
       height: 2px;
-      background: #ffffff;
+      background: #000000;
       transition: width 0.3s ease;
     }
     
     .nav-links a:hover::after {
       width: 100%;
+      background: #000000 !important;
     }
-    
+
     .mobile-menu-toggle {
       display: none;
       flex-direction: column;
@@ -123,7 +128,7 @@ body {
     .hero {
       width: 100%;
       min-height: 100%;
-      /* background: #ffffff; */
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
       position: relative;
       overflow: hidden;
       display: flex;
@@ -133,21 +138,22 @@ body {
     }
     .hero-background-image {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 120%;
-      height: 120%;
-      object-fit: contain;
-      opacity: 0.30;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("images/Picture13.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.2;
       z-index: 0;
-      
     }
     
     .floating-shape {
       position: absolute;
       border-radius: 50%;
-      /* background: rgba(255, 255, 255, 0.1); */
+      background: rgba(255, 255, 255, 0.1);
       background: linear-gradient(135deg, rgba(214, 220, 238, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
 
       animation: float 6s ease-in-out infinite;
@@ -172,19 +178,21 @@ body {
     .hero h1 {
       font-size: 3rem;
       font-weight: 700;
-      color: #1a1a1a;
+      color: #ffffff;
       margin-bottom: 1.5rem;
       opacity: 0;
       animation: fadeInUp 1s ease forwards;
     }
     
     .hero p {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       /* color: rgba(255, 255, 255, 0.9); */  
-      color: #666;
+      color: #ddd6d6;
+      font-style: italic;
       margin-bottom: 2.5rem;
       opacity: 0;
       animation: fadeInUp 1s ease 0.3s forwards;
+      font-weight: bolder;
     }
     
     @keyframes fadeInUp {
@@ -201,8 +209,10 @@ body {
     .cta-button {
       display: inline-block;
       padding: 1rem 3rem;
-      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-      color: #ffffff;
+      /* background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: #ffffff; */
+      background: #ffffff;
+      color: #1e3a8a;
       text-decoration: none;
       border-radius: 50px;
       font-weight: 600;
@@ -214,8 +224,16 @@ body {
     }
     
     .cta-button:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 20px 45px rgba(59, 130, 246, 0.6);
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: #ffffff;
+    }
+
+    /* Click (active) effect */
+    .cta-button:active {
+      transform: translateY(-2px) scale(0.98);
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
     }
     
     /* Section Styles */
@@ -293,7 +311,7 @@ body {
     
     /* Company Background */
     .company-bg {
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
     }
     
     .company-content {
@@ -306,7 +324,6 @@ body {
     .company-image {
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
       border-radius: 20px;
       display: flex;
       align-items: center;
@@ -427,11 +444,11 @@ body {
     .company-text h2 {
       font-size: 2.5rem;
       margin-bottom: 1.5rem;
-      color: #1a1a1a;
+      color: #ffffff;
     }
     
     .company-text p {
-      color: #666;
+      color: #e7e4e4;
       line-height: 1.8;
       font-size: 1.1rem;
     }
@@ -531,9 +548,10 @@ body {
     
     .value-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 15px 40px rgba(59, 130, 246, 0.15);
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
       border-color: #3b82f6;
     }
+
     
     .value-icon {
       font-size: 2.5rem;
@@ -547,9 +565,22 @@ body {
       margin-bottom: 0.8rem;
       font-weight: 600;
     }
+
+     .value-card h4:hover{
+      font-size: 1.3rem;
+      color: #f5f5f5;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
     
     .value-card p {
       color: #666;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .value-card p:hover {
+      color: #cccaca;
       line-height: 1.7;
       font-size: 0.95rem;
     }
@@ -619,11 +650,11 @@ body {
     }
     
     /* Leaders Section */
-/* MAIN LAYOUT */
-    .leaders {
+.leaders {
       background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
       color: #ffffff;
     }
+    
     .leaders .section-title {
       color: #ffffff;
       -webkit-text-fill-color: #ffffff;
@@ -632,71 +663,79 @@ body {
     .leaders .section-subtitle {
       color: rgba(255, 255, 255, 0.9);
     }
-
-    .leaders-layout {
-      display: flex;
-      gap: 5rem;
-      justify-content: center;
-      align-items: flex-start;
+    
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
       margin-top: 3rem;
-      flex-wrap: wrap;
-      width: 100%;
-      
     }
-
-    /* LEFT SIDE */
-    .leader-left {
-      width: 250px;
+    
+    .leader-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2.5rem;
       text-align: center;
-      margin-left: 18%;
-      
+      transition: all 0.4s ease;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      opacity: 0;
+      transform: translateY(30px);
     }
-
-    .leader-photo-large {
-      width: 260px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-      
+    
+    .leader-card.visible {
+      animation: fadeInUp 0.6s ease forwards;
     }
-
-    /* RIGHT SIDE */
-    .leader-right {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+    
+    .leader-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     }
-
-    /* EACH ROW */
-    .leader-row {
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    /* SMALL PHOTOS */
-    .leader-photo-small {
+    
+    .leader-photo {
       width: 180px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      height: 180px;
+      border-radius: 1%;
+      margin: 0 auto 1.5rem;
+      /* background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1)); */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      
+      position: relative;
     }
-
-    /* CENTER NAME */
-    .name-center {
-      width: 200px;
-      text-align: center;
+    
+    .leader-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      /* background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), transparent); */
     }
-
-
-      /* RESPONSIVE */
-      @media (max-width: 900px) {
-        .leader-row {
-          flex-direction: column;
-          text-align: center;
-        }
-      }
-
-
+    
+    .leader-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      margin-top: 20%;
+    }
+    
+    .leader-title {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    
+    .leader-description {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.8);
+    }
+  
      /* Local Affiliations */
     .affiliations-section {
       width: 100%;
